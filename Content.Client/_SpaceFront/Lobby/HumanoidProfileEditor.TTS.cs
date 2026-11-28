@@ -2,7 +2,7 @@ using Content.Client._SpaceFront.TTS;
 using Content.Shared._SpaceFront.CCCVars;
 using Robust.Client.UserInterface;
 
-namespace Content.Client.Lobby.UI;
+namespace Content.Client.Lobby.UI; // Test
 
 public sealed partial class HumanoidProfileEditor
 {
