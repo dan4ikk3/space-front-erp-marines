@@ -1,0 +1,46 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-and-release
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Build server package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet restore
+      - run: dotnet run --project Content.Packaging server --platform win-x64 --hybrid-acz
+      - name: Publish releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHORT="${GITHUB_SHA::7}"
+          VERSIONED="SS14.Server_win-x64-$(date -u +%Y%m%d-%H%M)-$SHORT.zip"
+          cp release/SS14.Server_win-x64.zip "release/$VERSIONED"
+
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest release/SS14.Server_win-x64.zip \
+            --title "Последняя сборка сервера" --notes "$GITHUB_SHA" --target "$GITHUB_SHA"
+
+          TAG="build-$(date -u +%Y%m%d-%H%M)-$SHORT"
+          gh release create "$TAG" "release/$VERSIONED" \
+            --prerelease --title "$TAG" --notes "$GITHUB_SHA" --target "$GITHUB_SHA"
+
+          gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep '^build-' | tail -n +11 \
+            | xargs -r -I{} gh release delete {} --cleanup-tag --yes
