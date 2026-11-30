@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   content-tests:
-    name: Content.Tests
+    name: Content Tests
     if: github.actor != 'RounyBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -26,13 +26,15 @@ jobs:
           dotnet-version: 9.0.x
       - name: Install dependencies
         run: dotnet restore Content.Tests/Content.Tests.csproj
+      - name: Build XAML injectors
+        run: dotnet build RobustToolbox/Robust.Client.Injectors/Robust.Client.Injectors.csproj --configuration Debug /m
       - name: Build
         run: dotnet build Content.Tests/Content.Tests.csproj --configuration DebugOpt --no-restore /m
       - name: Run Content.Tests
         run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0
 
   integration-tests:
-    name: Integration Tests (${{ matrix.shard }}/4)
+    name: "Integration Tests (shard ${{ matrix.shard }})"
     if: github.actor != 'RounyBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -48,6 +50,8 @@ jobs:
           dotnet-version: 9.0.x
       - name: Install dependencies
         run: dotnet restore Content.IntegrationTests/Content.IntegrationTests.csproj
+      - name: Build XAML injectors
+        run: dotnet build RobustToolbox/Robust.Client.Injectors/Robust.Client.Injectors.csproj --configuration Debug /m
       - name: Build
         run: dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj --configuration DebugOpt --no-restore /m
       - name: Run Content.IntegrationTests
