@@ -28,5 +28,3 @@
   parent: ClothingOuterShibariWhite
   id: ClothingOuterShibariRed
   name: red shibari
-    state: handcuff
-    scale: 0.7,0.7
