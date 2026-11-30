@@ -234,9 +234,10 @@ namespace Robust.Server.GameObjects
 
             var player = _playerManager.GetSessionByChannel(message.MsgChannel);
 
-            if (message.Sequence != 0)
+            if (message.Sequence != 0 && player != null &&
+                _lastProcessedSequencesCmd.TryGetValue(player, out var lastProcessedSequence))
             {
-                if (_lastProcessedSequencesCmd[player] < message.Sequence)
+                if (lastProcessedSequence < message.Sequence)
                 {
                     _lastProcessedSequencesCmd[player] = message.Sequence;
                 }
