@@ -27,3 +27,9 @@
     - RMCOperationSuffixes
     nameFormat: name-format-rmc-operation
   - type: CMDistressSignalRule
+    SquadWar: true
+    SpawnXenos: false
+    SpawnSurvivors: false
+    RequireXenoPlayers: false
+    AutoEnd: false
+    DoJobSlotScaling: true
