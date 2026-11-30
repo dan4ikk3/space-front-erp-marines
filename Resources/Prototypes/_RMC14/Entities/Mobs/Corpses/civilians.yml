@@ -18,7 +18,6 @@
     - RMCM5Bayonet
     - RMCRadioHandheldColonyOff
 
-# Chef
 - type: randomHumanoidSettings
   parent: RMCCorpse
   id: RMCCorpseChef

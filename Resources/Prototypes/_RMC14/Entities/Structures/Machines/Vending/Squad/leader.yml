@@ -366,8 +366,6 @@
     - id: RMCPouchConstructionFillLowGrade
     - id: RMCPouchElectronicsFill
     - id: RMCWeldingGoggles
-      points: 1
-
 - type: entity
   parent: RMCKitBase
   id: RMCKitPyroMini

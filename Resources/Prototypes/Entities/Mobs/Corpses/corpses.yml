@@ -18,7 +18,6 @@
 
 - type: entity
   parent: SalvageHumanCorpse
-  id: MobRandomEngineerCorpse
   suffix: Dead, Engineer
   components:
   - type: Loadout

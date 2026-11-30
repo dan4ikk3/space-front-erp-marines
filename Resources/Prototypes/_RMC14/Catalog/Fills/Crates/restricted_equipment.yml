@@ -24,4 +24,3 @@
   components:
   - type: StorageFill
     contents:
-    - id: RMCKitIntel
