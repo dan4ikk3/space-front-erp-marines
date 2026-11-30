@@ -24,6 +24,12 @@
       - PolyDildoMedium
       - PolyDildoBig
       - DildoDouble
+      - ClothingAnalMetal
+      - ClothingAnalPink
+      - ClothingAnalTeal
+      - ClothingAnalYellow
+      - ClothingAnalGreen
+      - ClothingAnalTail
       - FleshlightGreen
       - FleshlightPink
       - FleshlightRed
@@ -39,8 +45,14 @@
       - VibratorEggTeal
       - VibratorRingPink
       - VibratorRingTeal
+      - HoloprojectorSex
     chance: 0.8
     offset: 0.0
     #rare
     rarePrototypes:
+      - ClothingBeltStraponAvian
+      - ClothingBeltStraponCanine
+      - ClothingBeltStraponDragon
+      - ClothingBeltStraponEquine
+      - ClothingBeltStraponHuman
     rareChance: 0.01

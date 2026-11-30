@@ -227,6 +227,7 @@
   - type: CombatMode
     isInCombatMode: false
   - type: Godmode
+    prefix: queen
   - type: XenoOmitNumber
   - type: RMCFireArmorDebuffModifier
     debuffModifier: 1.4
@@ -267,6 +268,7 @@
   components:
   - type: InteractionActions
   - type: Actions
+    addActions:
     - SFXenoNightVision
   - type: TTS
     voice: phantom_assassin_arcana_dota_2

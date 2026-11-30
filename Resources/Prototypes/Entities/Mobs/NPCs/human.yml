@@ -18,6 +18,8 @@
   id: MobSalvager
   components:
     - type: NpcFactionMember
+      factions:
+        - Syndicate
     - type: Loadout
       prototypes:
         - SalvageSpecialistGear

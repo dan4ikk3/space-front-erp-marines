@@ -6,6 +6,7 @@
   description: "Полный комплект экипировки королевской морской пехоты."
   components:
   - type: Storage
+    capacity: 40
   - type: StorageFill
     contents:
     - id: RMCBootsRoyalFilled
@@ -42,3 +43,4 @@
   - type: StorageFill
     contents:
     - id: GasMaskRoyalRMC
+      amount: 1
