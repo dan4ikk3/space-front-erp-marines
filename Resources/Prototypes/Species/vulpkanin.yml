@@ -1,7 +1,8 @@
 - type: species
   id: Vulpkanin
   name: species-name-vulpkanin
-  roundStart: true
+  # Samosbor-edit: раса скрыта из редактора персонажа
+  roundStart: false
   prototype: MobVulpkanin
   defaultSkinTone: "#5a3f2d"
   dollPrototype: AppearanceVulpkanin

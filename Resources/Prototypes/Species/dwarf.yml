@@ -1,7 +1,8 @@
 - type: species
   id: Dwarf
   name: species-name-dwarf
-  roundStart: true
+  # Samosbor-edit: раса скрыта из редактора персонажа
+  roundStart: false
   prototype: MobDwarf
   dollPrototype: AppearanceDwarf
   skinColoration: HumanToned

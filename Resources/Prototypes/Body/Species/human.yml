@@ -94,6 +94,9 @@
   id: MobHuman
   name: Urist McHands
   components:
+  # Samosbor-start
+  - type: TTS
+  # Samosbor-end
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

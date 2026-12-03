@@ -6,6 +6,7 @@ using Content.Server.Afk;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection;
 using Content.Server.Database;
+using Content.Server._Samosbor.TTS; // Samosbor-edit
 using Content.Server.Discord.DiscordLink;
 using Content.Server.EUI;
 using Content.Server.FeedbackSystem;
@@ -133,6 +134,9 @@ namespace Content.Server.Entry
             _watchlistWebhookManager.Initialize();
             _job.Initialize();
             _rateLimit.Initialize();
+            // Samosbor-start
+            IoCManager.Resolve<TTSManager>().Initialize();
+            // Samosbor-end
         }
 
         public override void PostInit()

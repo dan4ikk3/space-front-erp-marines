@@ -177,10 +177,16 @@ namespace Content.Server.Preferences.Managers
                 loadouts[role.RoleName] = loadout;
             }
 
+            // Samosbor-start
+            var TTSVoice = profile.TTSVoice;
+            if (TTSVoice == String.Empty)
+                TTSVoice = HumanoidProfileSystem.DefaultSexVoice[sex];
+            // Samosbor-end
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
                 species,
+                TTSVoice,
                 profile.Age,
                 sex,
                 voice,

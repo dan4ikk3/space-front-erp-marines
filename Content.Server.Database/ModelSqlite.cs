@@ -29,6 +29,9 @@ namespace Content.Server.Database
             options.ConfigureWarnings(x =>
             {
                 x.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning);
+                // Samosbor-start: колонка ttsvoice добавлена вручную (ALTER TABLE)
+                x.Ignore(RelationalEventId.PendingModelChangesWarning);
+                // Samosbor-end
 #if DEBUG
                 // for tests
                 x.Ignore(CoreEventId.SensitiveDataLoggingEnabledWarning);

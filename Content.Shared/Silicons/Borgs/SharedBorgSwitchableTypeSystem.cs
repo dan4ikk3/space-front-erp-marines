@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared._Samosbor.TTS; // Samosbor-edit
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Movement.Components;
@@ -119,6 +120,13 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         {
             footstepModifier.FootstepSoundCollection = prototype.FootstepCollection;
         }
+
+        // Samosbor-start
+        if (TryComp(entity, out TTSComponent? tts))
+        {
+            tts.VoicePrototypeId = prototype.VoicePrototypeId;
+        }
+        // Samosbor-end
 
         if (prototype.SpriteBodyMovementState is { } movementState)
         {

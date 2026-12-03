@@ -10,7 +10,10 @@ namespace Content.Shared.Localizations
         [Dependency] private ILocalizationManager _loc = default!;
 
         // If you want to change your codebase's language, do it here.
-        private const string Culture = "en-US";
+        // Samosbor-start
+        private const string Culture = "ru-RU";
+        private const string FallbackCulture = "en-US";
+        // Samosbor-end
 
         /// <summary>
         /// Custom format strings used for parsing and displaying minutes:seconds timespans.
@@ -26,8 +29,16 @@ namespace Content.Shared.Localizations
         public void Initialize()
         {
             var culture = new CultureInfo(Culture);
+            // Samosbor-start
+            var fallbackCulture = new CultureInfo(FallbackCulture);
+            // Samosbor-end
 
             _loc.LoadCulture(culture);
+            // Samosbor-start
+            _loc.LoadCulture(fallbackCulture);
+            _loc.SetFallbackCulture(fallbackCulture);
+            _loc.AddFunction(culture, "MANY", FormatMany);
+            // Samosbor-end
             _loc.AddFunction(culture, "PRESSURE", FormatPressure);
             _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(culture, "POWERJOULES", FormatPowerJoules);
