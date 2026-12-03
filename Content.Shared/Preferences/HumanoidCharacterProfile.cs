@@ -193,6 +193,7 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
+            TTSVoice = other.TTSVoice; // sam-edit
         }
 
         /// <summary>
@@ -617,6 +618,7 @@ namespace Content.Shared.Preferences
             if (Age != other.Age) return false;
             if (Sex != other.Sex) return false;
             if (Voice != other.Voice) return false;
+            if (TTSVoice != other.TTSVoice) return false; // sam-edit
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
@@ -762,6 +764,7 @@ namespace Content.Shared.Preferences
             Age = age;
             Sex = sex;
             Voice = voice;
+            EnsureValidTTSVoice(prototypeManager); // sam-edit
             Gender = gender;
             Appearance = appearance;
             SpawnPriority = spawnPriority;
@@ -883,6 +886,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add(Voice);
+            hashCode.Add(TTSVoice); // sam-edit
             hashCode.Add((int)Gender);
             hashCode.Add(Appearance);
             hashCode.Add((int)SpawnPriority);

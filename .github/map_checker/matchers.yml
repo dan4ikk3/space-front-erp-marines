@@ -30,6 +30,7 @@
   - "admin_fax.yml"
   - "admin_fax_old.yml"
   - "dev_map.yml"
+  - "centcomm.yml"
   entityMatchers:
   - ".*"
 
