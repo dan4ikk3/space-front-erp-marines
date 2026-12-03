@@ -1,3 +1,4 @@
+using Content.Shared._Samosbor.TTS;
 using Content.Shared.Examine;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.IdentityManagement;
@@ -10,6 +11,16 @@ namespace Content.Shared.Humanoid;
 public sealed partial class HumanoidProfileSystem : EntitySystem
 {
     [Dependency] private GrammarSystem _grammar = default!;
+
+    // Samosbor-start
+    public const string DefaultVoice = "father_grigori"; // Samosbor-edit: NTTS-голос SpaceFront
+    public static readonly Dictionary<Sex, string> DefaultSexVoice = new()
+    {
+        {Sex.Male, "father_grigori"},
+        {Sex.Female, "charlotte"},
+        {Sex.Unsexed, "father_grigori"},
+    };
+    // Samosbor-end
 
     public override void Initialize()
     {
@@ -28,6 +39,15 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         ent.Comp.Species = profile.Species;
         ent.Comp.Voice = profile.Voice;
         ent.Comp.Sex = profile.Sex;
+        // Samosbor-start
+        ent.Comp.TTSVoice = profile.TTSVoice;
+        // Samosbor-edit: всегда применяем голос профиля к TTS-компоненту
+        if (TryComp<TTSComponent>(ent, out var ttsComponent))
+        {
+            ttsComponent.VoicePrototypeId = profile.TTSVoice;
+            Dirty(ent, ttsComponent);
+        }
+        // Samosbor-end
         Dirty(ent);
 
         var voiceChanged = new VoiceChangedEvent(ent.Comp.Voice, profile.Voice);

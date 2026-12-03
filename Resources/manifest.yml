@@ -1,5 +1,7 @@
 defaultWindowTitle: Space Station 14
-windowIconSet: /Textures/Logo/icon
+# Samosbor-start
+windowIconSet: /Textures/_Samosbor/Logo/icon
+# Samosbor-end
 splashLogo: /Textures/Logo/logo.png
 
 # PJB PLEASE

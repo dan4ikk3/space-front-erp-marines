@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared.CCVar;
+using Content.Shared._Samosbor.TTS; // Samosbor-edit
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.GameTicking;
@@ -35,7 +36,9 @@ namespace Content.Shared.Preferences
     {
         public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
         public static readonly ProtoId<EmoteSoundsPrototype> DefaultVoice = "MaleHuman";
-        private static readonly Regex RestrictedNameRegex = new(@"[^A-Za-z0-9 '\-]");
+        // Samosbor-start: разрешаем кириллические имена
+        private static readonly Regex RestrictedNameRegex = new("[^А-Яа-яёЁ0-9' -]");
+        // Samosbor-end
         private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|\b(?<word>\w)(?=\w*$)");
 
         /// <summary>
@@ -83,6 +86,11 @@ namespace Content.Shared.Preferences
         /// </summary>
         [DataField]
         public ProtoId<SpeciesPrototype> Species { get; set; } = DefaultSpecies;
+
+        // Samosbor-start
+        [DataField]
+        public string TTSVoice { get; set; } = HumanoidProfileSystem.DefaultVoice;
+        // Samosbor-end
 
         [DataField]
         public int Age { get; set; } = 18;
@@ -134,6 +142,9 @@ namespace Content.Shared.Preferences
             string name,
             string flavortext,
             string species,
+            // Samosbor-start
+            string TTS_voice,
+            // Samosbor-end
             int age,
             Sex sex,
             ProtoId<EmoteSoundsPrototype> voice,
@@ -149,6 +160,9 @@ namespace Content.Shared.Preferences
             Name = name;
             FlavorText = flavortext;
             Species = species;
+            // Samosbor-start
+            TTSVoice = TTS_voice;
+            // Samosbor-end
             Age = age;
             Sex = sex;
             Voice = voice;
@@ -181,6 +195,7 @@ namespace Content.Shared.Preferences
             : this(other.Name,
                 other.FlavorText,
                 other.Species,
+                other.TTSVoice, // Samosbor-edit
                 other.Age,
                 other.Sex,
                 other.Voice,
@@ -303,6 +318,20 @@ namespace Content.Shared.Preferences
             return sex;
         }
 
+        // Samosbor-start
+        public static string RandomTTS(ProtoId<EmoteSoundsPrototype> voicePrototype)
+        {
+            var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
+            var random = IoCManager.Resolve<IRobustRandom>();
+
+            var voiceId = random.Pick(prototypeManager
+                .EnumeratePrototypes<TTSVoicePrototype>()
+                .Where(o => CanHaveVoice(o, voicePrototype)).ToArray()
+            ).ID;
+            return voiceId;
+        }
+        // Samosbor-end
+
         /// <summary>
         /// Picks a random gender using species sex;
         /// </summary>
@@ -369,6 +398,9 @@ namespace Content.Shared.Preferences
             profile.Gender = (randomizeCfg & RandomizeCfg.Gender) != 0 ? RandomGender(profile.Sex) : baseProfile.Gender;
             profile.Name = (randomizeCfg & RandomizeCfg.Name) != 0 ? RandomName(speciesProto, profile.Gender) : baseProfile.Name;
             profile.Age = (randomizeCfg & RandomizeCfg.Age) != 0 ? RandomAge(speciesProto) : baseProfile.Age;
+            // Samosbor-start
+            profile.TTSVoice = (randomizeCfg & RandomizeCfg.Age) != 0 ? RandomTTS(profile.Voice) : baseProfile.TTSVoice;
+            // Samosbor-end
 
             profile.Appearance = HumanoidCharacterAppearance.Random(speciesProto, profile.Sex, randomizeCfg, baseProfile.Appearance);
 
@@ -424,6 +456,13 @@ namespace Content.Shared.Preferences
         {
             return new(this) { Species = species };
         }
+
+        // Samosbor-start
+        public HumanoidCharacterProfile WithVoice(string voice)
+        {
+            return new(this) { TTSVoice = voice };
+        }
+        // Samosbor-end
 
 
         public HumanoidCharacterProfile WithCharacterAppearance(HumanoidCharacterAppearance appearance)
@@ -628,6 +667,7 @@ namespace Content.Shared.Preferences
             if (!_traitPreferences.SequenceEqual(other._traitPreferences)) return false;
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
             if (FlavorText != other.FlavorText) return false;
+            if (TTSVoice != other.TTSVoice) return false; // Samosbor-edit
             return Appearance.Equals(other.Appearance);
         }
 
@@ -784,6 +824,12 @@ namespace Content.Shared.Preferences
             _traitPreferences.Clear();
             _traitPreferences.UnionWith(GetValidTraits(traits, prototypeManager));
 
+            // Samosbor-start
+            prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var TTS_voice);
+            if (TTS_voice is null || !CanHaveVoice(TTS_voice, Voice))
+                TTSVoice = HumanoidProfileSystem.DefaultSexVoice[sex];
+            // Samosbor-end
+
             // Checks prototypes exist for all loadouts and dump / set to default if not.
             var toRemove = new ValueList<string>();
 
@@ -845,6 +891,25 @@ namespace Content.Shared.Preferences
 
             return result;
         }
+
+        // Samosbor-start
+        public static bool CanHaveVoice(TTSVoicePrototype voice, ProtoId<EmoteSoundsPrototype> voicePrototype)
+        {
+            if (voice.Sex == Sex.Unsexed)
+                return true;
+
+            var protoId = voicePrototype.Id;
+            if (protoId.StartsWith("Unisex", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return voice.Sex switch
+            {
+                Sex.Male => protoId.StartsWith("Male", StringComparison.OrdinalIgnoreCase),
+                Sex.Female => protoId.StartsWith("Female", StringComparison.OrdinalIgnoreCase),
+                _ => false
+            };
+        }
+        // Samosbor-end
 
         public HumanoidCharacterProfile Validated(ICommonSession session, IDependencyCollection collection)
         {

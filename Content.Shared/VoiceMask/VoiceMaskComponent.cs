@@ -1,5 +1,6 @@
 using Content.Shared.Speech;
 using Robust.Shared.Prototypes;
+using Content.Shared.Humanoid;
 
 namespace Content.Shared.VoiceMask;
 
@@ -38,6 +39,12 @@ public sealed partial class VoiceMaskComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId Action = "ActionChangeVoiceMask";
+
+    // Samosbor-start
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public string VoiceId = HumanoidProfileSystem.DefaultVoice;
+    // Samosbor-end
 
     /// <summary>
     ///     Reference to the action.

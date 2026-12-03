@@ -1,4 +1,6 @@
-ui-lobby-title = Lobby: {$serverName}
+# Samosbor-start
+ui-lobby-title = {$serverName}
+# Samosbor-end
 ui-lobby-ahelp-button = AHelp
 ui-lobby-options-button = Options
 ui-lobby-leave-button = Leave

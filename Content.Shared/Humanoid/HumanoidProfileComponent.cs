@@ -1,4 +1,5 @@
 using Content.Shared.Chat.Prototypes;
+using Content.Shared._Samosbor.TTS;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Content.Shared.Speech.Components;
@@ -40,4 +41,9 @@ public sealed partial class HumanoidProfileComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Examinable = true;
+
+    // Samosbor-start
+    [DataField, AutoNetworkedField]
+    public ProtoId<TTSVoicePrototype> TTSVoice { get; set; } = HumanoidProfileSystem.DefaultVoice;
+    // Samosbor-end
 }

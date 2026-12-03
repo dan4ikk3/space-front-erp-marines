@@ -1,7 +1,8 @@
 - type: species
   id: Arachnid
   name: species-name-arachnid
-  roundStart: true
+  # Samosbor-edit: раса скрыта из редактора персонажа
+  roundStart: false
   prototype: MobArachnid
   defaultSkinTone: "#385878"
   dollPrototype: AppearanceArachnid

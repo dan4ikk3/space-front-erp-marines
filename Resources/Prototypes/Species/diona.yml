@@ -1,7 +1,8 @@
 - type: species
   id: Diona
   name: species-name-diona
-  roundStart: true
+  # Samosbor-edit: раса скрыта из редактора персонажа
+  roundStart: false
   prototype: MobDiona
   defaultSkinTone: "#cdb369"
   dollPrototype: AppearanceDiona
